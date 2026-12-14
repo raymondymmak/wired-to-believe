@@ -74,6 +74,12 @@ export function getEssay(project: Project, original = false) {
   return { title: heading.replace(/^#+\s+/, ""), blocks, wordCount };
 }
 
+export function getSentenceTexts(project: Project, original = false) {
+  return getEssay(project, original)
+    .blocks.filter((block): block is Extract<Block, { type: "prose" }> => block.type === "prose")
+    .map((block) => block.text);
+}
+
 export function formatWords(count: number) {
   return `${count.toLocaleString("en-US")} words`;
 }
