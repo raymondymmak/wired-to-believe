@@ -1,9 +1,12 @@
 "use client";
 
+import Link from "next/link";
 import { Fragment, useId, useMemo, useState } from "react";
 import { wordDiffMarks, type RevisionCounts, type RevisionRow } from "../lib/revision-diff";
+import type { Project } from "../lib/site";
 
 type Props = {
+  project: Project;
   rows: RevisionRow[];
   counts: RevisionCounts;
   originalSentences: string[];
@@ -52,8 +55,7 @@ function RevisionRowView({
     (row.kind === "edited" && (row.original.length > COLLAPSE_LENGTH || row.final.length > COLLAPSE_LENGTH)) ||
     (row.kind === "removed" && row.original.length > COLLAPSE_LENGTH) ||
     (row.kind === "added" && row.final.length > COLLAPSE_LENGTH);
-  const collapsible = isLong;
-  const collapsed = collapsible && !expanded;
+  const collapsed = isLong && !expanded;
 
   const originalText =
     row.kind === "removed" || row.kind === "edited" || row.kind === "unchanged" ? row.original : undefined;
@@ -64,7 +66,7 @@ function RevisionRowView({
     <li className={`revision-row revision-row-${row.kind}`} data-kind={row.kind}>
       <div className="revision-row-tag">
         <span className="revision-kind">{kindLabel[row.kind]}</span>
-        {collapsible && (
+        {isLong && (
           <button type="button" className="revision-show" aria-expanded={expanded} onClick={onToggle}>
             {expanded ? "Hide" : "Show"}
           </button>
@@ -98,7 +100,7 @@ function RevisionRowView({
   );
 }
 
-export function RevisionCompare({ rows, counts, originalSentences, finalSentences }: Props) {
+export function ProcessRevisionCompare({ project, rows, counts, originalSentences, finalSentences }: Props) {
   const [open, setOpen] = useState(false);
   const [filter, setFilter] = useState<"all" | RevisionRow["kind"]>("all");
   const [expanded, setExpanded] = useState<Set<number>>(() => new Set());
@@ -132,32 +134,34 @@ export function RevisionCompare({ rows, counts, originalSentences, finalSentence
   }
 
   return (
-    <section className="revision-compare no-print" aria-labelledby={summaryId}>
-      <div className="revision-compare-head">
-        <p className="revision-summary" id={summaryId}>
-          Compared with the original draft: {counts.unchanged} sentences unchanged, {counts.edited} edited,{" "}
-          {counts.added} added, and {counts.removed} removed.
-        </p>
-        <button
-          type="button"
-          className="revision-toggle"
-          aria-pressed={open}
-          aria-expanded={open}
-          aria-controls={panelId}
-          aria-describedby={summaryId}
-          onClick={() => setOpen((value) => !value)}
-        >
-          {open ? "Hide comparison" : "Compare with original draft"}
-        </button>
-      </div>
+    <section className="process-revision no-print" aria-labelledby={summaryId}>
+      <p className="eyebrow">After Step 6 · Portfolio Revision</p>
+      <h2 id={summaryId}>Final vs. original draft</h2>
+      <p className="revision-counts">
+        {counts.unchanged} sentences kept · {counts.edited} edited · {counts.added} added · {counts.removed}{" "}
+        removed
+      </p>
+      <p className="revision-intro">
+        How the essay changed between the original draft and the final, sentence by sentence. The final was
+        revised over several passes, so the pairings below are a reading aid rather than a step-by-step record;
+        media and captions, which do not differ between drafts, are left out.
+      </p>
+      <p className="revision-version-links">
+        <Link href={`/${project.slug}/original`}>Read the original draft</Link>
+        <Link href={`/${project.slug}`}>Read the final essay</Link>
+      </p>
+      <button
+        type="button"
+        className="revision-toggle"
+        aria-pressed={open}
+        aria-expanded={open}
+        aria-controls={panelId}
+        onClick={() => setOpen((value) => !value)}
+      >
+        {open ? "Hide comparison" : "Compare sentence by sentence"}
+      </button>
       {open && (
         <div className="revision-panel" id={panelId}>
-          <p className="revision-note">
-            The final essay above is unchanged. This view lines the original draft up against it sentence by
-            sentence; the final itself was revised over several passes, so treat the pairings as a reading aid
-            rather than a step-by-step record. Media and captions, which do not differ between drafts, are left
-            out.
-          </p>
           <div className="revision-filters" role="group" aria-label="Filter the comparison">
             {filterOptions.map((option) => (
               <button

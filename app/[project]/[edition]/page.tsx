@@ -3,8 +3,10 @@ import { notFound } from "next/navigation";
 import Markdown from "react-markdown";
 import { EditorialHeading } from "../../../components/editorial-heading";
 import { Essay } from "../../../components/essay";
+import { ProcessRevisionCompare } from "../../../components/process-revision-compare";
 import { ProcessTimeline } from "../../../components/process-timeline";
-import { getEssay, getProcessStages } from "../../../lib/manuscript";
+import { getEssay, getProcessStages, getSentenceTexts } from "../../../lib/manuscript";
+import { compareEssays } from "../../../lib/revision-diff";
 import { projects } from "../../../lib/site";
 
 type Props = { params: Promise<{ project: string; edition: string }> };
@@ -41,12 +43,25 @@ export default async function EditionPage(props: Props) {
     excerpts: <Markdown>{excerpts}</Markdown>,
   }));
 
+  const comparison = project.hasOriginal
+    ? compareEssays(getEssay(project, true).blocks, getEssay(project).blocks)
+    : undefined;
+
   return (
     <section className="paper">
       <EditorialHeading label={`Project ${project.numeral} / ${project.theme}`} title="Writing Process"
-        intro="An archive of the thinking, drafting, and revision behind the essay." />
+        intro="An archive of the thinking, drafting, and revision behind the essay." printButton />
       <div className="reading-width">
         <ProcessTimeline key={project.slug} essayHref={`/${project.slug}`} stages={stages} />
+        {comparison && (
+          <ProcessRevisionCompare
+            project={project}
+            rows={comparison.rows}
+            counts={comparison.counts}
+            originalSentences={getSentenceTexts(project, true)}
+            finalSentences={getSentenceTexts(project)}
+          />
+        )}
       </div>
     </section>
   );

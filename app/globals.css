@@ -139,14 +139,23 @@ main { min-height: 65vh; }
 .bibliography { font-size: 1.125rem; }
 .bibliography > p { padding-left: 1.4em; text-indent: -1.4em; }
 
-.revision-compare { margin-top: 2.4rem; border-top: 1px solid var(--line); padding-top: 1.4rem; }
-.revision-compare-head { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.1rem; }
-.revision-summary { font: 560 .95rem/1.55 var(--sans); color: var(--ink); max-width: 52ch; }
+.process-revision { margin-top: 3.2rem; border-top: 1px solid var(--line); padding-top: 1.6rem; }
+.process-revision h2 { font: 520 1.95rem/1.12 var(--display); letter-spacing: -.044em; margin-top: .35rem; }
+.revision-counts { margin-top: .7rem; font: 600 .95rem/1.55 var(--sans); color: var(--ink); }
+.revision-intro { margin-top: .6rem; font: 440 .92rem/1.65 var(--sans); color: var(--muted); max-width: 68ch; }
+.revision-version-links { display: flex; flex-wrap: wrap; gap: .35rem 1rem; margin-top: .9rem; font-size: .8125rem; font-weight: 630; }
+.revision-version-links a { color: var(--rust); border-bottom: 1px solid #9637195c; padding: .2rem 0; }
+.revision-version-links a:hover { border-bottom-color: currentColor; }
+.process-revision .revision-toggle { margin-top: 1.1rem; }
+.reading-export { margin-top: 1rem; }
+.print-button { font: 630 .8rem/1.4 var(--sans); color: var(--rust); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: .45rem .9rem; cursor: pointer; }
+.print-button:hover { border-color: var(--rust); }
+.reading-links .print-button { border: 0; border-radius: 0; padding: .2rem 0; border-bottom: 1px solid #9637195c; }
+.reading-links .print-button:hover { border-bottom-color: currentColor; }
 .revision-toggle { font: 630 .8rem/1.4 var(--sans); color: var(--paper); background: var(--rust); border: 1px solid var(--rust); border-radius: 999px; padding: .55rem 1rem; cursor: pointer; }
 .revision-toggle:hover { background: #7e2d14; border-color: #7e2d14; }
 .revision-toggle[aria-pressed="true"] { background: var(--paper); color: var(--rust); }
 .revision-panel { margin-top: 1.3rem; }
-.revision-note { font: 440 .9rem/1.65 var(--sans); color: var(--muted); max-width: 68ch; border-left: 2px solid var(--line); padding-left: 1rem; }
 .revision-filters { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: 1.15rem; }
 .revision-filter { font: 560 .78rem/1.4 var(--sans); color: var(--rust); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: .4rem .8rem; cursor: pointer; }
 .revision-filter:hover { border-color: var(--rust); }
@@ -275,5 +284,5 @@ footer { border-top: 1px solid var(--fine-dark); }
   .notebook-excerpts blockquote { border-left-color: #000000; }
   footer { border-top: 1px solid #000000; background: #ffffff !important; }
   .footer-attribution { color: #000000 !important; padding-block: .6rem 0; font-size: 9pt; text-align: center; }
-  .revision-compare, .revision-panel, .revision-filters { display: none !important; }
+  .process-revision, .revision-panel, .revision-filters { display: none !important; }
 }

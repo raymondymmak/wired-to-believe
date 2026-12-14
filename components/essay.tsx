@@ -1,22 +1,15 @@
 import Link from "next/link";
 import Markdown from "react-markdown";
-import { formatWords, getEssay, getSentenceTexts } from "../lib/manuscript";
-import { compareEssays } from "../lib/revision-diff";
+import { formatWords, getEssay } from "../lib/manuscript";
 import { projects, site, type Project } from "../lib/site";
+import { PrintButton } from "./print-button";
 import { ProjectSources } from "./project-sources";
 import { ReadingProgress } from "./reading-progress";
-import { RevisionCompare } from "./revision-compare";
 
 export function Essay({ project, original = false }: { project: Project; original?: boolean }) {
   const { title, wordCount, blocks } = getEssay(project, original);
   const base = `/${project.slug}`;
   const next = !original && projects[projects.findIndex(({ slug }) => slug === project.slug) + 1];
-  const comparison =
-    !original && project.hasOriginal
-      ? compareEssays(getEssay(project, true).blocks, blocks)
-      : undefined;
-  const originalSentences = !original && project.hasOriginal ? getSentenceTexts(project, true) : [];
-  const finalSentences = !original && project.hasOriginal ? getSentenceTexts(project) : [];
 
   return (
     <article className="paper">
@@ -29,6 +22,7 @@ export function Essay({ project, original = false }: { project: Project; origina
         <nav className="reading-links" aria-label="Project editions">
           <Link href={`${base}/process`}>Process</Link>
           {project.hasOriginal && <Link href={original ? base : `${base}/original`}>{original ? "Final essay" : "Original draft"}</Link>}
+          <PrintButton />
         </nav>
       </header>
       <div className="reading-width">
@@ -56,14 +50,6 @@ export function Essay({ project, original = false }: { project: Project; origina
             );
           })}
         </div>
-        {comparison && (
-          <RevisionCompare
-            rows={comparison.rows}
-            counts={comparison.counts}
-            originalSentences={originalSentences}
-            finalSentences={finalSentences}
-          />
-        )}
         {!original && (
           <section className="citation-section" id="works-cited" aria-labelledby="works-cited-heading">
             <h2 id="works-cited-heading">Works Cited</h2>

@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <article className="paper">
-      <EditorialHeading label="About the Author" title={site.author} intro={site.affiliation} />
+      <EditorialHeading label="About the Author" title={site.author} intro={site.affiliation} printButton />
       <div className="prose reading-width">
         <p>{site.about}</p>
         <p>I wrote these three essays for {site.course}, “{site.seminar},” at UC Berkeley in Fall 2026 with {site.instructor}.</p>
