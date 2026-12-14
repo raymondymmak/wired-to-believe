@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function ReflectionPage() {
   return (
     <article className="paper">
-      <EditorialHeading label="Reflective Essay" title="Letter to Sloan" printButton />
+      <EditorialHeading label="Reflective Essay" title="Letter to Sloan" />
       <div className="reading-width">
         <div className="prose reflection-prose"><Markdown>{readMarkdown("reflection")}</Markdown></div>
       </div>

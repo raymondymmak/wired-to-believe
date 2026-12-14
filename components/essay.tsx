@@ -2,7 +2,6 @@ import Link from "next/link";
 import Markdown from "react-markdown";
 import { formatWords, getEssay } from "../lib/manuscript";
 import { projects, site, type Project } from "../lib/site";
-import { PrintButton } from "./print-button";
 import { ProjectSources } from "./project-sources";
 import { ReadingProgress } from "./reading-progress";
 
@@ -22,7 +21,6 @@ export function Essay({ project, original = false }: { project: Project; origina
         <nav className="reading-links" aria-label="Project editions">
           <Link href={`${base}/process`}>Process</Link>
           {project.hasOriginal && <Link href={original ? base : `${base}/original`}>{original ? "Final essay" : "Original draft"}</Link>}
-          <PrintButton />
         </nav>
       </header>
       <div className="reading-width">

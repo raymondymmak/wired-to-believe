@@ -69,7 +69,7 @@ for (const slug of ["project-1", "project-2", "project-3"]) {
     const html = builtHtml(`${slug}.html`);
     assert.equal(essayBodyText(html), finalEssayText(slug));
     assert.doesNotMatch(html, /process-revision|Compare sentence by sentence|Compare with original draft/);
-    assert.match(html, /Print \/ Save as PDF/);
+    assert.doesNotMatch(html, /Print \/ Save as PDF|window\.print/);
   });
 }
 
@@ -82,28 +82,13 @@ test("process pages carry the Final vs. original draft section with counts", () 
     const html = builtHtml(`${slug}/process.html`);
     assert.match(html, /Final vs\. original draft/);
     assert.match(html, new RegExp(`${expected[slug]}<!-- --> sentences kept|${expected[slug]} sentences kept`));
-    assert.match(html, /Print \/ Save as PDF/);
+    assert.doesNotMatch(html, /Print \/ Save as PDF|window\.print/);
     assert.match(html, new RegExp(`href="/${slug}/original"`));
     assert.match(html, new RegExp(`href="/${slug}"`));
   }
   const p3 = builtHtml("project-3/process.html");
   assert.doesNotMatch(p3, /Final vs\. original draft/);
-  assert.match(p3, /Print \/ Save as PDF/);
-});
-
-test("print button appears on printable routes and not on home", () => {
-  for (const rel of [
-    "project-1.html",
-    "project-2.html",
-    "project-3.html",
-    "project-1/original.html",
-    "project-2/original.html",
-    "reflection.html",
-    "about.html",
-  ]) {
-    assert.match(builtHtml(rel), /Print \/ Save as PDF/, rel);
-  }
-  assert.doesNotMatch(builtHtml("index.html"), /Print \/ Save as PDF/);
+  assert.doesNotMatch(p3, /Print \/ Save as PDF|window\.print/);
 });
 
 test("git diff is empty for manuscript data files", () => {

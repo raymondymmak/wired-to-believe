@@ -147,12 +147,7 @@ main { min-height: 65vh; }
 .revision-version-links a { color: var(--rust); border-bottom: 1px solid #9637195c; padding: .2rem 0; }
 .revision-version-links a:hover { border-bottom-color: currentColor; }
 .process-revision .revision-toggle { margin-top: 1.1rem; }
-.reading-export { margin-top: 1rem; }
-.print-button { font: 630 .8rem/1.4 var(--sans); color: var(--rust); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: .45rem .9rem; cursor: pointer; }
-.print-button:hover { border-color: var(--rust); }
-.reading-links .print-button { border: 0; border-radius: 0; padding: .2rem 0; border-bottom: 1px solid #9637195c; }
-.reading-links .print-button:hover { border-bottom-color: currentColor; }
-.revision-toggle { font: 630 .8rem/1.4 var(--sans); color: var(--paper); background: var(--rust); border: 1px solid var(--rust); border-radius: 999px; padding: .55rem 1rem; cursor: pointer; }
+.reading-links .reading-links .revision-toggle { font: 630 .8rem/1.4 var(--sans); color: var(--paper); background: var(--rust); border: 1px solid var(--rust); border-radius: 999px; padding: .55rem 1rem; cursor: pointer; }
 .revision-toggle:hover { background: #7e2d14; border-color: #7e2d14; }
 .revision-toggle[aria-pressed="true"] { background: var(--paper); color: var(--rust); }
 .revision-panel { margin-top: 1.3rem; }

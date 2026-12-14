@@ -50,7 +50,7 @@ export default async function EditionPage(props: Props) {
   return (
     <section className="paper">
       <EditorialHeading label={`Project ${project.numeral} / ${project.theme}`} title="Writing Process"
-        intro="An archive of the thinking, drafting, and revision behind the essay." printButton />
+        intro="An archive of the thinking, drafting, and revision behind the essay." />
       <div className="reading-width">
         <ProcessTimeline key={project.slug} essayHref={`/${project.slug}`} stages={stages} />
         {comparison && (
