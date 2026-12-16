@@ -1,17 +1,26 @@
-## As you look back on the semester, what's been helpful in your growth as a writer, reader and critical thinker? Please offer specific examples where possible: course design, instructor approach, evidence-gathering methods, drafting techniques, revision strategies, conferencing conversations etc. Feel free to draw from any of the elements below that really connected with you.
+At first, I decided to enroll in this class because I’m interested in human-computer interaction and cognitive science: you have to understand how humans work to create better systems. It was absolutely the right decision, as from the three projects that we worked on, I understood much more about human cognition and its exploitations.
 
-- direct your own content, really try and find something that interests you, so that you want to continue exploring the topic further - emphasise your own learning experience
-- handling broad fields of evidence & texts by analysing them vertically & horizontally
-- just yapping a little about your thoughts, voice typing can help too, go unfiltered first before narrowing the scope (though perhaps not at 3am)
-- thinking about how someone skeptical might see it, focus on the “user experience” (reader experience maybe)
-- i think talking ideas with other classmates is pretty fun, sitting down to review someone’s work is a bit tiresome but necessary too
+The content of this class was structured really nicely, allowing me to walk step by step into this rabbit hole. First we talked about magic tricks and cognitive behavior, and it was mind-bending how magicians could exploit the fallacies in our senses and our desires. It really takes apart the incorrect abstractions that assume we believe things fully (factual v.s. symbolic beliefs) and choose our own thoughts (free will), so I got a more nuanced understanding of the human brain. 
 
-## What texts, themes and assignments were most interesting for you? Are there any elements that I should add, or things I might do differently?
+Then the second project brought me back closer to home. I was exploring my cultural and familial tradition of Chinese tomb-sweeping and burning joss paper. This project gave me an excuse to interview my parents and others about these traditions and why they occur, asking the hard questions that I usually would not ask because “it's just the way things are”. But by actually understanding the way things are and why so, I understood how belief systems, however imperfect, can be beneficial to communities and societies.
 
-- Project I: the neuroscience of belief is pretty fun, really takes apart the incorrect abstraction that assumes we choose our own thoughts (free will) & we believe things 100% (factual beliefs v symbolic beliefs)
-- Project II: mainly just finding something close to home & exploring it further is fun, also shows how belief may not be accurate but can definitely be helpful mentally & emotionally
-- Project III: con artists being “conned” themselves, again shows how belief is finicky
+Last but not least, Ryan introduced the third project through advertisements and how they manipulate people - showing the prevalence of cognitive manipulation in the real world. We gradually explored a lot of modern cons, applying theories about belief from the first two projects to society and business dealings. Of all of them, the tech cons intrigued me most because they're supposed to be contradictory: technology and science are supposed to be facts-based, but many major cons have arisen from this sector. So, by exploring this specific subset, I understood more of technology’s societal consequences as well as the Silicon Valley/Bay Area mentality behind them. There’s a recent X/Twitter post saying that people who grew up in Bay Area high schools had that chip on their shoulder and had that urge to succeed, and it's really interesting to me how proximity to Silicon Valley created this sort of mentality.
 
-## What advice do you have for students next semester taking this class, that they should know in Week 1?
+Looking back while making my portfolio, these three projects came together to form a trifecta on the human instinct to believe: from harmless illusion, to meaningful illusion, and finally to exploitative illusion. I must say, vibe coding the site gave me way more freedom to do what I want - go explore it if you haven’t!
 
-- The post-class reflections really help you gather your thoughts, so don’t slack off on them! Somewhere during the middle of the project you should have some concepts of what your essay might look like, that helps you focus somewhere
+[[EMBED X POST: https://x.com/vivianmshen/status/2128979534322253845 ]]
+Caption: X/Twitter post from a partner at YC
+
+There were a lot of activities in this class that made each class interesting to me. Besides just analysing readings, we did a lot of group work. We graphed out what we knew about a subject to compare and learn, discussed each video together, and peer reviewed so more eyes could look at our own writings. This fostered a good sense of community - I met some good friends there!
+
+Besides the really interesting content, this class also helped me improve my writing skills. Conceptually, this class was great at pushing me to think about the reader’s experience (the “user experience” perhaps?). I learnt how to leverage different research papers and others’ viewpoints, making a conversation between many different authors and making each essay more thoughtful. I also moved towards deliberately specialising in one topic instead of covering the whole field, choosing to skim over some less-important aspects, so that I contribute something that most people have never thought about. For example in Project I, I was initially focused on the entire process of magic, and this diluted my attention everywhere. However, after an entire semester, I decided to make it more focused on our cognitive understanding from senses to reasonings to desires. 
+
+[[HTML BEFORE/AFTER COMPARISON: pair 03 'Why we welcome deception' from essay1_revisions.md]]
+Caption: Cuts the multi-viewpoint analysis of why we welcome deception in magic, combining the short one-source paragraphs into one paragraph that ends on a clear claim.
+
+You can see improvement in my writing style as well. I became more concise and clear, simplifying my logic so that it could be more interesting to the common reader. More specifically, in my previous English classes, I was instructed to make each paragraph prove a specific point; in this class, Ryan encouraged me to try and use each paragraph to push the boundaries, expanding my (and the reader’s) knowledge of a specific subject. Instead of being a loop where I'm stuck repeatedly proving a point, I could actually move faster into the interesting parts of each field.
+
+[[HTML BEFORE/AFTER COMPARISON: pair 04 'Counterargument' from essay1_revisions.md]]
+Caption: Among other changes, I dropped the circular closing line and made it link to my next section.
+
+If you’re reading this, you may be one of Ryan’s current students, so here’s some unsolicited advice from me: direct your own content. Really try and find something that interests you, so that you want to continue exploring the topic further. Emphasise your own learning experience - after all, that’s what you came here for.
