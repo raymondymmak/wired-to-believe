@@ -1,20 +1,48 @@
 import type { Metadata } from "next";
-import Markdown from "react-markdown";
 import { EditorialHeading } from "../../components/editorial-heading";
-import { readMarkdown } from "../../lib/manuscript";
+import { ReflectionCompare } from "../../components/reflection-compare";
+import { XPostEmbed } from "../../components/x-post-embed";
+import { getReflection } from "../../lib/reflection";
 
 export const metadata: Metadata = {
   title: "Reflection",
-  description: "Raymond Mak’s Letter to Sloan: reflections on writing, reading, and critical thinking in COLWRIT R4A.",
+  description:
+    "Raymond Mak’s reflection on COLWRIT R4A: how the three projects fit together, what changed in his writing, and advice for the next class.",
   alternates: { canonical: "/reflection" },
 };
 
 export default function ReflectionPage() {
+  const { blocks } = getReflection();
+
   return (
     <article className="paper">
-      <EditorialHeading label="Reflective Essay" title="Letter to Sloan" />
-      <div className="reading-width">
-        <div className="prose reflection-prose"><Markdown>{readMarkdown("reflection")}</Markdown></div>
+      <EditorialHeading label="Reflective Essay" title="Reflection" />
+      <div className="reflection-essay">
+        {blocks.map((block, index) => {
+          if (block.type === "prose") {
+            return (
+              <div className="reading-width" key={index}>
+                <p className="prose">{block.text}</p>
+              </div>
+            );
+          }
+          if (block.type === "embed") {
+            return (
+              <div className="reading-width" key={index}>
+                <XPostEmbed url={block.url} caption={block.caption} />
+              </div>
+            );
+          }
+          return (
+            <ReflectionCompare
+              key={index}
+              id={`pair-${block.pair}`}
+              before={block.before}
+              after={block.after}
+              caption={block.caption}
+            />
+          );
+        })}
       </div>
     </article>
   );

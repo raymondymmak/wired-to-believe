@@ -93,8 +93,8 @@ export default function HomePage() {
           </div>
           <div className="companion-grid grid gap-8 md:grid-cols-2">
             <section className="companion">
-              <h2><Link href="/reflection">Reflection: Letter to Sloan</Link></h2>
-              <p>Notes on what changed in my writing, what stayed with me, and what I’d pass on to next semester’s class.</p>
+              <h2><Link href="/reflection">Reflection</Link></h2>
+              <p>What changed in my writing, what stayed with me, and what I’d pass on to next semester’s class.</p>
             </section>
             <section className="companion">
               <h2><Link href="/about">About {site.author}</Link></h2>
